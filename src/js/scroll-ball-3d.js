@@ -612,7 +612,7 @@ export function initScrollBall3D() {
     if (progress < 0.34) return { idx: 2, label: `CAM 02 • CÍRCULO CENTRAL (${pct}%)` };
     if (progress < 0.58) return { idx: 3, label: `CAM 03 • PIZARRA ECOSISTEMA (${pct}%)` };
     if (progress < 0.76) return { idx: 4, label: `CAM 04 • ZONA DE ACCIÓN (${pct}%)` };
-    if (progress < 0.90) return { idx: 5, label: `CAM 05 • BORDE DEL ÁREA (${pct}%)` };
+    if (progress < 0.90) return { idx: 5, label: `CAM 05 • MARCAS & SPONSORS (${pct}%)` };
     return { idx: 6, label: `CAM 06 • ARCO PRINCIPAL (${pct}%)` };
   }
 

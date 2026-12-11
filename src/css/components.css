@@ -998,8 +998,9 @@
    ========================================================================== */
 .floating-whatsapp-btn {
   position: fixed;
-  bottom: 2rem;
-  left: 2rem;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  left: auto;
   background: rgba(14, 14, 14, 0.92);
   border: 1px solid rgba(185, 154, 88, 0.35);
   color: var(--color-text-main);
@@ -1038,9 +1039,10 @@
 
 @media (max-width: 480px) {
   .floating-whatsapp-btn {
-    bottom: 1.25rem;
-    left: 1rem;
-    padding: 0.55rem 0.95rem;
+    bottom: 1rem;
+    right: 0.75rem;
+    left: auto;
+    padding: 0.52rem 0.85rem;
     font-size: 0.72rem;
   }
 }
@@ -4044,6 +4046,103 @@
 .breadcrumb-nav [aria-current="page"] {
   color: var(--color-text-secondary);
   font-weight: 700;
+}
+
+/* Franja de Marcas y Sponsors (Izquierda -> Derecha, logos en blanco, pausa al hover) */
+.sponsors-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.85rem;
+}
+
+.sponsors-band-box {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: rgba(var(--surface-rgb), 0.65);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+}
+
+[data-theme="light"] .sponsors-band-box {
+  background: rgba(var(--surface-rgb), 0.85);
+  border-color: var(--border-subtle);
+}
+
+.sponsors-marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.sponsors-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 3.5rem;
+  animation: sponsorsScrollLTR 28s linear infinite;
+  will-change: transform;
+}
+
+.sponsors-marquee-viewport:hover .sponsors-marquee-track,
+.sponsors-marquee-viewport:focus-within .sponsors-marquee-track {
+  animation-play-state: paused;
+}
+
+.sponsor-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  opacity: 0.78;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.sponsor-logo-link:hover,
+.sponsor-logo-link:focus-visible {
+  opacity: 1;
+  transform: scale(1.06);
+  outline: none;
+}
+
+.sponsor-logo-img {
+  height: 36px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="light"] .sponsor-logo-img {
+  filter: brightness(0);
+}
+
+.sponsors-empty-ready {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.75rem 1rem;
+}
+
+@keyframes sponsorsScrollLTR {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsors-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
 }
 
 /* Tira de Últimos Goles Reales en Home (Glassmorphism + Bento Grid nativo) */
