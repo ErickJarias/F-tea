@@ -8,6 +8,7 @@
   background: var(--color-bg);
   color: var(--color-text-main);
   min-height: 100vh;
+  padding-top: var(--header-height);
 }
 
 /* Sub-navegación editorial de FÚTEA Store (bajo header institucional) */
@@ -78,11 +79,11 @@
 /* SECCIÓN 01 — HERO EDITORIAL 16:9 */
 .store-hero {
   position: relative;
-  min-height: clamp(500px, 74vh, 740px);
+  min-height: clamp(520px, 76vh, 760px);
   display: flex;
-  align-items: flex-end;
-  padding-top: calc(var(--header-height) + 4.5rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  align-items: center;
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5.5vw, 4.75rem);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--futea-black);
@@ -98,25 +99,31 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: 75% top;
   display: block;
 }
 
 .store-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.68) 46%, rgba(5, 5, 5, 0.18) 100%),
-              linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, rgba(5, 5, 5, 0.82) 100%);
+  background: linear-gradient(95deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.68) 46%, rgba(5, 5, 5, 0.16) 100%),
+              linear-gradient(180deg, rgba(5, 5, 5, 0.18) 0%, rgba(5, 5, 5, 0.72) 100%);
 }
 
 .store-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 660px;
+  max-width: 640px;
+}
+
+.store-hero-content .breadcrumb-nav {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
 }
 
 .store-eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-num);
@@ -125,7 +132,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--futea-gold);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .store-hero-title {
