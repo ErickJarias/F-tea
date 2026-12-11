@@ -1,0 +1,20 @@
+name = "futea"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Cloudflare D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "futea-db"
+database_id = "b46bb003-2f4c-4633-b039-00edc560157d"
+
+# Cloudflare R2 Storage Binding (Habilitar tras activar R2 en Cloudflare Dashboard)
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "futea-media"
+
+# Variables de entorno seguras
+[vars]
+ENVIRONMENT = "production"
+ADMIN_SESSION_NAME = "futea_session"

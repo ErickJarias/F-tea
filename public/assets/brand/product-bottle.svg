@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="pbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="pbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C45A"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#pbBg)"/>
+  <circle cx="250" cy="250" r="170" stroke="rgba(201,162,39,0.12)" stroke-width="1.5"/>
+
+  <!-- Bottle Shape -->
+  <g transform="translate(195, 80)">
+    <rect x="35" y="10" width="40" height="25" rx="4" fill="#181818" stroke="url(#pbGold)" stroke-width="1.5"/>
+    <rect x="42" y="35" width="26" height="20" fill="#202020"/>
+    <path d="M 42,55 L 20,95 L 20,290 Q 20,310 40,310 L 70,310 Q 90,310 90,290 L 90,95 L 68,55 Z" fill="#0E0E0E" stroke="#252525" stroke-width="2"/>
+    <line x1="20" y1="180" x2="90" y2="180" stroke="url(#pbGold)" stroke-width="2"/>
+    <text x="55" y="150" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="16" font-weight="800" fill="#F5F5F2" text-anchor="middle" transform="rotate(-90 55 150)" letter-spacing="-0.5">
+      F<tspan fill="url(#pbGold)">Ú</tspan>TEA HYDRO
+    </text>
+  </g>
+</svg>

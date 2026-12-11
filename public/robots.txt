@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /fonts/
+Disallow: /admin/
+Disallow: /functions/
+Disallow: /api/
+Disallow: /forms/
+
+Sitemap: https://futea.pages.dev/sitemap.xml

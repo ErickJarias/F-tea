@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+  <defs>
+    <linearGradient id="logoDarkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#917215"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(6, 12) scale(0.66)">
+    <polygon points="22,86 36,86 48,14 34,14" fill="url(#logoDarkGold)"/>
+    <polygon points="40,28 82,28 78,14 34,14" fill="url(#logoDarkGold)"/>
+    <polygon points="37,50 68,50 65,37 34,37" fill="url(#logoDarkGold)"/>
+    <polygon points="86,14 74,14 77,28 89,28" fill="#C9A227"/>
+  </g>
+
+  <g transform="translate(82, 54)">
+    <text font-family="'Space Grotesk', -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#080808">
+      F<tspan fill="url(#logoDarkGold)">Ú</tspan>TEA
+    </text>
+  </g>
+
+  <g transform="translate(84, 73)">
+    <text font-family="'Space Grotesk', -apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="3.2" fill="#555552">
+      TECNOLOGÍA APLICADA AL DEPORTE
+    </text>
+  </g>
+</svg>

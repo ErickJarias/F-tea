@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FÚTEA — Brand Identity System &amp; Colección Editorial (15 Piezas)</title>
+  <style>
+    @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+    @font-face { font-family: 'Oswald'; src: url('/fonts/oswald-latin.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+    :root {
+      --bg: #050505; --s1: #111111; --s2: #1C1C1C; --border: #2B2B2B;
+      --fg: #FFFFFF; --muted: #B8B8B8; --dim: #777777; --gold: #B99A58;
+    }
+    [data-theme="light"] {
+      --bg: #F5F5F5; --s1: #FFFFFF; --s2: #F0F0F0; --border: #E0E0E0;
+      --fg: #050505; --muted: #333333; --dim: #777777; --gold: #B99A58;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Satoshi', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; padding: 2rem clamp(1rem, 4vw, 3rem); }
+    .num { font-family: 'Oswald', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .topbar { max-width: 1280px; margin: 0 auto 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
+    .btn { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--s1); color: var(--fg); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+    .piece { background: var(--s1); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .piece-stage { min-height: 220px; padding: 1.75rem; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; background: #050505; color: #FFFFFF; }
+    .piece-stage.light { background: #F5F5F5; color: #050505; }
+    .piece-stage.bp01 { background: #050505 url('/assets/brand/patterns/bp-01-modular-dark.jpg') center/cover; }
+    .piece-stage.bp02 { background: #0B0B0B url('/assets/brand/patterns/bp-02-curved-motion.svg') center/cover; }
+    .piece-stage.bp03 { background: #111111 url('/assets/brand/patterns/bp-03-structural-grid-dark.svg') repeat; }
+    .piece-meta { padding: 1.1rem 1.35rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .piece-num { color: var(--gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; }
+    .piece-title { font-weight: 700; font-size: 0.95rem; }
+    .tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+    .tag.live { border-color: rgba(34,197,94,0.45); color: #22C55E; }
+    .tag.concept { border-color: rgba(185,154,88,0.45); color: var(--gold); }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table.mini th, table.mini td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #242424; text-align: left; }
+    table.mini td.num, table.mini th.num { text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <img id="hdr-logo" src="/assets/brand/logo/horizontal/futea-wordmark-white.png" alt="FÚTEA" style="height:26px;width:auto;">
+      <span style="color:var(--gold);font-size:0.74rem;font-weight:700;letter-spacing:0.14em;">BRAND IDENTITY SYSTEM • 15 PIEZAS</span>
+    </div>
+    <div style="display:flex;gap:0.65rem;">
+      <button class="btn" onclick="toggleTheme()">Cambiar Tema Claro / Oscuro</button>
+      <a class="btn" href="/" style="text-decoration:none;">← Volver a FÚTEA</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 01 -->
+    <article class="piece">
+      <div class="piece-stage bp01">
+        <img src="/assets/brand/logo/vertical/futea-vertical-white.png" alt="FÚTEA Principal" style="width:210px;height:auto;margin-bottom:1rem;">
+        <div style="font-size:0.72rem;letter-spacing:0.18em;color:#B99A58;font-weight:700;">TECNOLOGÍA APLICADA AL DEPORTE</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">01 / 15</div><div class="piece-title">Portada Institucional FÚTEA (BP-01)</div></div><span class="tag live">Oficial</span></div>
+    </article>
+
+    <!-- 02 -->
+    <article class="piece">
+      <div class="piece-stage bp02">
+        <div style="font-size:0.7rem;letter-spacing:0.16em;color:#B99A58;margin-bottom:0.75rem;font-weight:700;">ARQUITECTURA DE ECOSISTEMA</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;">
+          <span class="tag" style="color:#FFF;">SCORE</span><span class="tag" style="color:#FFF;">SCOUT</span><span class="tag" style="color:#FFF;">ACADEMY</span><span class="tag" style="color:#FFF;">MEDIA</span><span class="tag" style="color:#FFF;">STUDIO</span><span class="tag" style="color:#FFF;">LAB</span><span class="tag" style="color:#FFF;">ENGINE</span>
+        </div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">02 / 15</div><div class="piece-title">Presentación General del Ecosistema</div></div><span class="tag live">Oficial</span></div>
+    </article>
+
+    <!-- 03 Score 1 -->
+    <article class="piece">
+      <div class="piece-stage bp03">
+        <div style="font-size:0.68rem;letter-spacing:0.12em;color:#B99A58;margin-bottom:0.6rem;font-weight:700;">FÚTEA SCORE • MARCADOR EN VIVO</div>
+        <div style="display:flex;align-items:center;gap:1.5rem;">
+          <strong style="font-size:1.1rem;">CÚCUTA</strong>
+          <span class="num" style="font-size:2.6rem;font-weight:700;letter-spacing:0.06em;">2 - 1</span>
+          <strong style="font-size:1.1rem;">ZONA SOCCER</strong>
+        </div>
+        <div class="num" style="margin-top:0.5rem;color:#B99A58;font-size:0.95rem;font-weight:700;">74:12</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">03 / 15</div><div class="piece-title">FÚTEA Score — Marcador &amp; Cronómetro Oswald</div></div><span class="tag live">En Producción</span></div>
+    </article>
+
+    <!-- 04 Score 2 -->
+    <article class="piece">
+      <div class="piece-stage bp03" style="align-items:stretch;">
+        <table class="mini">
+          <thead><tr><th>POS</th><th>EQUIPO</th><th class="num">PJ</th><th class="num">DG</th><th class="num">PTS</th></tr></thead>
+          <tbody>
+            <tr><td class="num" style="color:#B99A58;font-weight:700;">01</td><td>Cúcuta Deportivo</td><td class="num">3</td><td class="num">+6</td><td class="num" style="font-weight:700;">9</td></tr>
+            <tr><td class="num">02</td><td>Tibú FC</td><td class="num">3</td><td class="num">+3</td><td class="num" style="font-weight:700;">7</td></tr>
+            <tr><td class="num">03</td><td>Zona Soccer</td><td class="num">3</td><td class="num">+1</td><td class="num" style="font-weight:700;">4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">04 / 15</div><div class="piece-title">FÚTEA Score — Tabla Tabular (BP-03)</div></div><span class="tag concept">Especificación Score</span></div>
+    </article>
+
+    <!-- 05 Score 3 -->
+    <article class="piece">
+      <div class="piece-stage light">
+        <img src="/assets/brand/logo/horizontal/futea-wordmark-black.png" alt="FÚTEA Light" style="height:22px;margin-bottom:0.85rem;">
+        <div style="font-size:0.72rem;letter-spacing:0.12em;color:#777777;font-weight:700;">CRONÓMETRO TABULAR SIN SALTOS</div>
+        <div class="num" style="font-size:3rem;font-weight:700;color:#050505;margin-top:0.25rem;">09:59 → 10:00</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">05 / 15</div><div class="piece-title">FÚTEA Score — Mesa en Vivo (Modo Claro)</div></div><span class="tag concept">Especificación Score</span></div>
+    </article>
+
+    <!-- 06 Score 4 -->
+    <article class="piece">
+      <div class="piece-stage bp01">
+        <div style="font-size:0.7rem;letter-spacing:0.14em;color:#B99A58;font-weight:700;">FLYER FINAL DE PARTIDO</div>
+        <div style="font-size:1.25rem;font-weight:900;margin:0.4rem 0;">COPA CIUDAD DE CÚCUTA</div>
+        <div class="num" style="font-size:2.4rem;font-weight:700;">3 - 1</div>
+        <div style="font-size:0.78rem;color:#B8B8B8;margin-top:0.35rem;">Goles: D. Rovira (2) • J. Velez (1)</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">06 / 15</div><div class="piece-title">FÚTEA Score — Flyer de Resultado</div></div><span class="tag concept">Plantilla Editorial</span></div>
+    </article>
+
+    <!-- 07 Score 5 -->
+    <article class="piece">
+      <div class="piece-stage bp02">
+        <div style="border:1px solid #B99A58;border-radius:10px;padding:1rem 1.5rem;text-align:center;background:#050505;">
+          <div class="num" style="font-size:2.5rem;font-weight:700;color:#B99A58;line-height:1;">#09</div>
+          <div style="font-weight:900;margin-top:0.35rem;">DANIEL ROVIRA</div>
+          <div style="font-size:0.74rem;color:#B8B8B8;">FIGURA DE LA FECHA 3</div>
+        </div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">07 / 15</div><div class="piece-title">FÚTEA Score — Cromo Deportivo</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 08 Scout 1 -->
+    <article class="piece">
+      <div class="piece-stage bp03">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+          <div><div style="font-size:0.7rem;color:#B99A58;font-weight:700;">PASAPORTE FÚTEA SCOUT</div><div style="font-weight:900;font-size:1.15rem;">MATHEO SIERRA</div></div>
+          <div class="num" style="font-size:2rem;font-weight:700;color:#FFFFFF;">84</div>
+        </div>
+        <div style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;text-align:center;">
+          <div style="background:#1C1C1C;padding:0.5rem;border-radius:6px;"><div class="num" style="font-size:1.3rem;font-weight:700;">03</div><div style="font-size:0.65rem;color:#B8B8B8;">PJ</div></div>
+          <div style="background:#1C1C1C;padding:0.5rem;border-radius:6px;"><div class="num" style="font-size:1.3rem;font-weight:700;color:#B99A58;">02</div><div style="font-size:0.65rem;color:#B8B8B8;">GOLES</div></div>
+          <div style="background:#1C1C1C;padding:0.5rem;border-radius:6px;"><div class="num" style="font-size:1.3rem;font-weight:700;">01</div><div style="font-size:0.65rem;color:#B8B8B8;">ASIST</div></div>
+        </div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">08 / 15</div><div class="piece-title">FÚTEA Scout — Ficha de Jugador</div></div><span class="tag concept">Especificación Scout</span></div>
+    </article>
+
+    <!-- 09 Scout 2 -->
+    <article class="piece">
+      <div class="piece-stage bp03">
+        <div style="font-size:0.7rem;color:#B8B8B8;letter-spacing:0.12em;margin-bottom:0.8rem;font-weight:700;">ÍNDICES COMPARATIVOS OSWALD</div>
+        <div style="width:100%;display:flex;justify-content:space-around;text-align:center;">
+          <div><div class="num" style="font-size:2.1rem;font-weight:700;">87.4</div><div style="font-size:0.7rem;color:#B8B8B8;">VELOCIDAD</div></div>
+          <div><div class="num" style="font-size:2.1rem;font-weight:700;color:#B99A58;">91.2</div><div style="font-size:0.7rem;color:#B8B8B8;">EFICACIA</div></div>
+          <div><div class="num" style="font-size:2.1rem;font-weight:700;">82.0</div><div style="font-size:0.7rem;color:#B8B8B8;">VISIÓN</div></div>
+        </div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">09 / 15</div><div class="piece-title">FÚTEA Scout — Comparativa de Índices</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 10 Academy -->
+    <article class="piece">
+      <div class="piece-stage light">
+        <img src="/assets/brand/logo/logomark/futea-logomark-black.png" alt="Logomark" style="height:34px;margin-bottom:0.75rem;">
+        <div style="font-weight:900;font-size:1.2rem;">FÚTEA ACADEMY</div>
+        <div style="font-size:0.82rem;color:#333333;margin-top:0.3rem;">Categorías Formativas • Asistencia • Planificación</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">10 / 15</div><div class="piece-title">FÚTEA Academy — Sistema de Identidad</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 11 Studio -->
+    <article class="piece">
+      <div class="piece-stage bp01">
+        <img src="/assets/brand/logo/special-gold/futea-wordmark-gold.png" alt="FÚTEA Gold" style="height:26px;margin-bottom:0.75rem;">
+        <div style="font-weight:700;font-size:0.95rem;">FÚTEA STUDIO</div>
+        <div style="font-size:0.78rem;color:#B8B8B8;margin-top:0.25rem;">Plantillas de Resultados, Goleadores y Patrocinadores</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">11 / 15</div><div class="piece-title">FÚTEA Studio — Plantillas Editoriales</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 12 Performance Lab -->
+    <article class="piece">
+      <div class="piece-stage bp03">
+        <div style="font-size:0.7rem;letter-spacing:0.14em;color:#B99A58;font-weight:700;">PERFORMANCE LAB</div>
+        <div class="num" style="font-size:2.4rem;font-weight:700;margin:0.3rem 0;">108.4 KM/H</div>
+        <div style="font-size:0.78rem;color:#B8B8B8;">Métricas Técnicas &amp; Análisis Deportivo</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">12 / 15</div><div class="piece-title">FÚTEA Performance Lab — Panel de Métricas</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 13 Engine -->
+    <article class="piece">
+      <div class="piece-stage bp02">
+        <div style="font-size:0.7rem;letter-spacing:0.14em;color:#B8B8B8;font-weight:700;">OPERACIÓN DE TORNEOS</div>
+        <div style="font-weight:900;font-size:1.3rem;margin:0.35rem 0;">FÚTEA ENGINE</div>
+        <div style="font-size:0.78rem;color:#B8B8B8;">Calendarios • Llaves • Programación</div>
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">13 / 15</div><div class="piece-title">FÚTEA Engine — Arquitectura Operativa</div></div><span class="tag concept">Diseño Conceptual</span></div>
+    </article>
+
+    <!-- 14 Merch 1 -->
+    <article class="piece">
+      <div class="piece-stage" style="padding:0;">
+        <img src="/assets/products/jersey-pro-futea.webp" alt="Camiseta FÚTEA" style="width:100%;height:230px;object-fit:cover;">
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">14 / 15</div><div class="piece-title">Merchandising — Camiseta Oficial Pro</div></div><span class="tag live">Mockup / Tienda</span></div>
+    </article>
+
+    <!-- 15 Merch 2 -->
+    <article class="piece">
+      <div class="piece-stage" style="padding:0;">
+        <img src="/assets/products/hoodie-tech-futea.webp" alt="Hoodie FÚTEA" style="width:100%;height:230px;object-fit:cover;">
+      </div>
+      <div class="piece-meta"><div><div class="piece-num num">15 / 15</div><div class="piece-title">Merchandising — Hoodie Técnico Corporativo</div></div><span class="tag live">Mockup / Tienda</span></div>
+    </article>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      document.getElementById('hdr-logo').src = next === 'light'
+        ? '/assets/brand/logo/horizontal/futea-wordmark-black.png'
+        : '/assets/brand/logo/horizontal/futea-wordmark-white.png';
+    }
+  </script>
+</body>
+</html>

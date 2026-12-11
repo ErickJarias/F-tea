@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 2300" fill="none">
+  <!-- PLANTILLA SEÑALIZACIÓN FÚTEA — BACKDROP PRENSA / PREMIACIÓN 300 × 230 cm -->
+  <rect width="3000" height="2300" fill="#050505"/>
+  <defs>
+    <pattern id="backdropGrid" width="600" height="460" patternUnits="userSpaceOnUse">
+      <image href="/assets/brand/logo/vertical/futea-vertical-white.png" x="90" y="110" width="360" height="156" opacity="0.22" preserveAspectRatio="xMidYMid meet"/>
+      <image href="/assets/brand/logo/special-gold/futea-logomark-gold.png" x="450" y="310" width="90" height="54" opacity="0.24" preserveAspectRatio="xMidYMid meet"/>
+    </pattern>
+  </defs>
+  <rect width="3000" height="2300" fill="url(#backdropGrid)"/>
+  <rect x="110" y="110" width="2780" height="2080" stroke="#1C1C1C" stroke-width="4"/>
+  <rect x="850" y="880" width="1300" height="540" rx="16" fill="#050505" fill-opacity="0.92" stroke="#B99A58" stroke-width="3"/>
+  <image href="/assets/brand/logo/vertical/futea-vertical-white.png" x="1120" y="965" width="760" height="328" preserveAspectRatio="xMidYMid meet"/>
+  <text x="1500" y="1360" text-anchor="middle" fill="#B8B8B8" font-family="Satoshi, sans-serif" font-size="34" font-weight="700" letter-spacing="8">ZONA MIXTA &amp; PREMIACIÓN OFICIAL</text>
+</svg>

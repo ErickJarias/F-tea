@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 1000" fill="none">
+  <!-- PLANTILLA SEÑALIZACIÓN FÚTEA — BANNER DE CANCHA 300 × 100 cm -->
+  <rect width="3000" height="1000" fill="#050505"/>
+  <rect x="30" y="30" width="2940" height="940" stroke="#1C1C1C" stroke-width="3"/>
+  <rect x="0" y="0" width="3000" height="14" fill="#B99A58"/>
+  <image href="/assets/brand/logo/vertical/futea-vertical-white.png" x="140" y="290" width="760" height="328" preserveAspectRatio="xMidYMid meet"/>
+  <line x1="1020" y1="220" x2="1020" y2="780" stroke="#333333" stroke-width="3"/>
+  <text x="1140" y="420" fill="#B99A58" font-family="Satoshi, sans-serif" font-size="42" font-weight="700" letter-spacing="8">ECOSISTEMA DEPORTIVO</text>
+  <text x="1140" y="545" fill="#FFFFFF" font-family="Satoshi, sans-serif" font-size="96" font-weight="900">TECNOLOGÍA APLICADA AL DEPORTE</text>
+  <text x="1140" y="660" fill="#B8B8B8" font-family="Satoshi, sans-serif" font-size="40" font-weight="500" letter-spacing="4">SCORE  •  SCOUT  •  ACADEMY  •  MEDIA</text>
+</svg>

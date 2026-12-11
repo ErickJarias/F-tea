@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <!-- BP-01 Modular (Modo Claro) — Usa el logomark original sin redibujar ni deformar -->
+    <pattern id="bp01Light" width="120" height="120" patternUnits="userSpaceOnUse">
+      <image href="/assets/brand/logo/logomark/futea-logomark-black.png" x="14" y="18" width="54" height="32" opacity="0.06" preserveAspectRatio="xMidYMid meet"/>
+      <image href="/assets/brand/logo/logomark/futea-logomark-black.png" x="74" y="78" width="54" height="32" opacity="0.06" preserveAspectRatio="xMidYMid meet"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="240" fill="url(#bp01Light)"/>
+</svg>

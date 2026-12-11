@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="phBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="phGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C45A"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#phBg)"/>
+  <circle cx="250" cy="250" r="170" stroke="rgba(201,162,39,0.12)" stroke-width="1.5"/>
+
+  <!-- Hoodie Shape -->
+  <g transform="translate(105, 90)">
+    <path d="M 105,65 Q 145,15 185,65" fill="#141414" stroke="url(#phGold)" stroke-width="2"/>
+    <path d="M 65,70 L 105,65 L 185,65 L 225,70 L 265,130 L 220,150 L 210,125 L 210,270 L 80,270 L 80,125 L 70,150 L 25,130 Z" fill="#0E0E0E" stroke="#222222" stroke-width="2"/>
+    <path d="M 105,200 L 185,200 L 195,245 L 95,245 Z" fill="#141414" stroke="rgba(201,162,39,0.25)" stroke-width="1.5"/>
+    
+    <!-- Símbolo FÚTEA centrado -->
+    <g transform="translate(131, 105) scale(0.28)">
+      <polygon points="22,86 36,86 48,14 34,14" fill="url(#phGold)"/>
+      <polygon points="40,28 82,28 78,14 34,14" fill="url(#phGold)"/>
+      <polygon points="37,50 68,50 65,37 34,37" fill="url(#phGold)"/>
+      <polygon points="86,14 74,14 77,28 89,28" fill="#F3DC82"/>
+    </g>
+
+    <text x="145" y="160" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="18" font-weight="800" fill="#F5F5F2" text-anchor="middle" letter-spacing="-0.5">
+      F<tspan fill="url(#phGold)">Ú</tspan>TEA
+    </text>
+    <text x="145" y="176" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="url(#phGold)" text-anchor="middle" letter-spacing="1.5">
+      TECH HOODIE
+    </text>
+  </g>
+</svg>

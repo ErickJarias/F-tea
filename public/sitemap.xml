@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://futea.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://futea.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futea.pages.dev/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://futea.pages.dev/contenido/</loc>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://futea.pages.dev/contenido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futea.pages.dev/contenido/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://futea.pages.dev/tienda/</loc>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://futea.pages.dev/tienda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futea.pages.dev/tienda/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://futea.pages.dev/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://futea.pages.dev/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://futea.pages.dev/contacto/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

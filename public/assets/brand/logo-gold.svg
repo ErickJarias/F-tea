@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+  <defs>
+    <linearGradient id="allGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C45A"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(6, 12) scale(0.66)">
+    <polygon points="22,86 36,86 48,14 34,14" fill="url(#allGold)"/>
+    <polygon points="40,28 82,28 78,14 34,14" fill="url(#allGold)"/>
+    <polygon points="37,50 68,50 65,37 34,37" fill="url(#allGold)"/>
+    <polygon points="86,14 74,14 77,28 89,28" fill="#F3DC82"/>
+  </g>
+
+  <g transform="translate(82, 54)">
+    <text font-family="'Space Grotesk', -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="url(#allGold)">
+      FÚTEA
+    </text>
+  </g>
+
+  <g transform="translate(84, 73)">
+    <text font-family="'Space Grotesk', -apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="3.2" fill="#E4C45A" opacity="0.85">
+      TECNOLOGÍA APLICADA AL DEPORTE
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+  <!-- PLANTILLA SEÑALIZACIÓN FÚTEA — SEÑAL DIRECCIONAL 60 × 30 cm -->
+  <rect width="600" height="300" rx="12" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="576" height="276" rx="8" stroke="#E6E6E6" stroke-width="2"/>
+  <rect x="12" y="12" width="576" height="8" fill="#050505"/>
+  <image href="/assets/brand/logo/horizontal/futea-wordmark-black.png" x="44" y="42" width="136" height="38" preserveAspectRatio="xMidYMid meet"/>
+  <text x="44" y="170" fill="#050505" font-family="Satoshi, sans-serif" font-size="44" font-weight="900">CANCHAS 1 – 4</text>
+  <text x="44" y="218" fill="#777777" font-family="Satoshi, sans-serif" font-size="20" font-weight="500">Vestuarios y Zona Deportiva</text>
+  <g transform="translate(470, 128)" stroke="#050505" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="36" x2="72" y2="36"/>
+    <polyline points="44,8 72,36 44,64"/>
+  </g>
+</svg>

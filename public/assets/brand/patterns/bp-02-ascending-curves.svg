@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none">
+  <!-- BP-02 Curved Motion — Ascending Curves -->
+  <g stroke="#B8B8B8" stroke-opacity="0.16" stroke-width="1.4">
+    <path d="M0 460 C 320 450, 680 340, 1200 40"/>
+    <path d="M0 480 C 360 460, 740 365, 1200 95"/>
+    <path d="M0 500 C 400 475, 800 390, 1200 150"/>
+  </g>
+  <path d="M0 440 C 300 430, 640 315, 1200 10" stroke="#B99A58" stroke-opacity="0.32" stroke-width="1.5"/>
+</svg>

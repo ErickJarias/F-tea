@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none">
+  <!-- BP-02 Curved Motion — Parallel Curves -->
+  <g stroke="#B8B8B8" stroke-opacity="0.16" stroke-width="1.4">
+    <path d="M-60 320 Q 420 240 1260 60"/>
+    <path d="M-60 350 Q 420 270 1260 90"/>
+    <path d="M-60 380 Q 420 300 1260 120"/>
+    <path d="M-60 410 Q 420 330 1260 150"/>
+  </g>
+  <path d="M-60 335 Q 420 255 1260 75" stroke="#B99A58" stroke-opacity="0.35" stroke-width="1.5"/>
+</svg>

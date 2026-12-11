@@ -1,0 +1,89 @@
+/* ==========================================================================
+   FÚTEA — VARIABLES GLOBALES & MAPEO DE COMPATIBILIDAD
+   Importa tokens.css (Brand Identity System Oficial) y preserva los nombres
+   de tokens legados de futea-web redirigiéndolos a la paleta oficial
+   (FÚTEA Black #050505 | Pure White #FFFFFF | Champagne Gold #B99A58).
+   ========================================================================== */
+
+@import './tokens.css';
+
+:root,
+[data-theme="dark"] {
+  /* Compatibilidad tipográfica sin familias no oficiales */
+  --font-display: var(--font-heading);
+  --font-tech: var(--font-heading);
+  --font-main: var(--font-body);
+  --font-mono: var(--font-num);
+  --font-telemetry: var(--font-num);
+
+  /* Compatibilidad de acentos (sin verde ni cian como identidad, sin gradientes dorados) */
+  --accent-primary: var(--color-text-main);
+  --accent-secondary: var(--futea-gold);
+  --accent-highlight: var(--futea-gold);
+  --accent-dark: var(--futea-graphite);
+  --accent-glow: rgba(185, 154, 88, 0.18);
+  --accent-glow-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Aliases legados redirigidos a Neutrales y Champagne Gold de uso mínimo */
+  --tech-cyan: var(--color-text-main);
+  --tech-cyan-bright: var(--color-text-main);
+  --sport-green: var(--color-success);
+  --sport-green-bright: var(--color-success);
+  --tech-blue: var(--color-info);
+  --crimson-strike: var(--color-error);
+  --crimson-glow: var(--color-error-bg);
+  --amber-telemetry: var(--color-warning);
+
+  --gold-primary: var(--futea-gold);
+  --gold-highlight: var(--futea-gold);
+  --gold-dark: #8E743F;
+  --gold-glow: rgba(185, 154, 88, 0.22);
+  --gold-glow-subtle: rgba(185, 154, 88, 0.10);
+  --border-gold-subtle: var(--futea-gold-border);
+  --border-gold-medium: var(--futea-gold-border);
+  --border-gold-strong: var(--futea-gold);
+
+  --color-gold: var(--futea-gold);
+  --color-gold-light: var(--futea-gold);
+  --color-gold-dark: #8E743F;
+  --color-primary: var(--color-text-main);
+  --color-card-border: var(--border-subtle);
+  --color-card-border-hover: var(--border-medium);
+
+  --border-tech-subtle: var(--border-subtle);
+  --border-tech-medium: var(--border-medium);
+  --border-tech-strong: var(--border-strong);
+
+  --score-gold: var(--futea-gold);
+  --score-gold-glow: rgba(185, 154, 88, 0.20);
+
+  /* Superficies sólidas limpias (sin gradientes dorados ni neón) */
+  --grad-tech: var(--interactive-primary-bg);
+  --grad-tech-hover: var(--interactive-primary-hover);
+  --grad-gold: var(--interactive-primary-bg);
+  --grad-gold-hover: var(--interactive-primary-hover);
+  --grad-accent: var(--interactive-primary-bg);
+  --grad-dark-card: linear-gradient(180deg, var(--color-surface-2) 0%, var(--color-surface-1) 100%);
+  --grad-hero: none;
+  --grad-card-highlight: radial-gradient(circle at 50% 0%, rgba(var(--ink-rgb), 0.05) 0%, transparent 65%);
+  --grad-border-beam: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+
+  --shadow-gold: var(--shadow-md);
+  --shadow-gold-lg: var(--shadow-lg);
+  --shadow-neon-cyan: var(--shadow-md);
+  --shadow-neon-green: var(--shadow-md);
+}
+
+[data-theme="light"] {
+  --tech-cyan: var(--futea-black);
+  --tech-cyan-bright: var(--futea-graphite);
+  --color-primary: var(--futea-black);
+  --border-tech-subtle: var(--border-subtle);
+  --border-tech-medium: var(--border-medium);
+  --border-tech-strong: var(--border-strong);
+  --grad-tech: var(--futea-black);
+  --grad-tech-hover: var(--futea-graphite);
+  --grad-gold: var(--futea-black);
+  --grad-gold-hover: var(--futea-graphite);
+  --grad-accent: var(--futea-black);
+}

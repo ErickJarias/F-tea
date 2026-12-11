@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="nc1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="nc1Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C45A"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#nc1Bg)"/>
+  
+  <!-- Cuadrícula técnica sutil -->
+  <line x1="100" y1="50" x2="700" y2="400" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="700" y1="50" x2="100" y2="400" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="225" r="140" stroke="rgba(201,162,39,0.12)" stroke-width="1.5"/>
+
+  <!-- Símbolo FÚTEA central -->
+  <g transform="translate(365, 140) scale(0.7)">
+    <polygon points="22,86 36,86 48,14 34,14" fill="url(#nc1Gold)"/>
+    <polygon points="40,28 82,28 78,14 34,14" fill="url(#nc1Gold)"/>
+    <polygon points="37,50 68,50 65,37 34,37" fill="url(#nc1Gold)"/>
+    <polygon points="86,14 74,14 77,28 89,28" fill="#F3DC82"/>
+  </g>
+
+  <text x="400" y="340" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="28" font-weight="800" fill="#F5F5F2" text-anchor="middle" letter-spacing="-0.5">
+    F<tspan fill="url(#nc1Gold)">Ú</tspan>TEA × CATATUMBO
+  </text>
+  <text x="400" y="370" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="700" fill="url(#nc1Gold)" text-anchor="middle" letter-spacing="3.5">
+    INNOVACIÓN Y GESTIÓN DEPORTIVA
+  </text>
+</svg>

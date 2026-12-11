@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <!-- PLANTILLA PANTALLA INFORMATIVA DIGITAL FÚTEA — 1920 × 1080 px -->
+  <rect width="1920" height="1080" fill="#050505"/>
+  <rect x="48" y="48" width="1824" height="984" rx="16" stroke="#1C1C1C" stroke-width="2"/>
+  <image href="/assets/brand/logo/horizontal/futea-wordmark-white.png" x="108" y="96" width="220" height="62" preserveAspectRatio="xMidYMid meet"/>
+  <text x="1812" y="138" text-anchor="end" fill="#B99A58" font-family="Satoshi, sans-serif" font-size="24" font-weight="700" letter-spacing="5">FÚTEA SCORE • EN VIVO</text>
+  <line x1="108" y1="196" x2="1812" y2="196" stroke="#1C1C1C" stroke-width="2"/>
+  <text x="960" y="310" text-anchor="middle" fill="#B8B8B8" font-family="Satoshi, sans-serif" font-size="28" font-weight="700" letter-spacing="6">COPA CIUDAD DE CÚCUTA • FECHA 3</text>
+  <rect x="160" y="370" width="1600" height="420" rx="16" fill="#111111" stroke="#333333" stroke-width="2"/>
+  <text x="540" y="595" text-anchor="middle" fill="#FFFFFF" font-family="Satoshi, sans-serif" font-size="56" font-weight="900">LOCAL</text>
+  <text x="960" y="625" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="160" font-weight="700">2 - 1</text>
+  <text x="1380" y="595" text-anchor="middle" fill="#FFFFFF" font-family="Satoshi, sans-serif" font-size="56" font-weight="900">VISITANTE</text>
+  <rect x="860" y="700" width="200" height="52" rx="26" fill="#1C1C1C" stroke="#B99A58" stroke-width="1.5"/>
+  <text x="960" y="736" text-anchor="middle" fill="#B99A58" font-family="Oswald, sans-serif" font-size="28" font-weight="700">74:00</text>
+  <text x="960" y="960" text-anchor="middle" fill="#777777" font-family="Satoshi, sans-serif" font-size="22" font-weight="700" letter-spacing="5">SIGUE EL TORNEO EN FUTEA.PAGES.DEV</text>
+</svg>

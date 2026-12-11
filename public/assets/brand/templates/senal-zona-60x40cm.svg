@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <!-- PLANTILLA SEÑALIZACIÓN FÚTEA — SEÑAL DE ZONA 60 × 40 cm -->
+  <rect width="600" height="400" rx="12" fill="#050505"/>
+  <rect x="16" y="16" width="568" height="368" rx="8" stroke="#333333" stroke-width="2"/>
+  <rect x="16" y="16" width="10" height="368" fill="#B99A58"/>
+  <image href="/assets/brand/logo/horizontal/futea-wordmark-white.png" x="56" y="48" width="150" height="42" preserveAspectRatio="xMidYMid meet"/>
+  <text x="56" y="185" fill="#B99A58" font-family="Satoshi, sans-serif" font-size="18" font-weight="700" letter-spacing="4">ZONA OFICIAL</text>
+  <text x="56" y="255" fill="#FFFFFF" font-family="Satoshi, sans-serif" font-size="52" font-weight="900">MESA TÉCNICA</text>
+  <text x="56" y="315" fill="#B8B8B8" font-family="Satoshi, sans-serif" font-size="20" font-weight="500">Acceso exclusivo personal acreditado</text>
+</svg>
