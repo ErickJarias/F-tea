@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Colección ACCESSORIES — FÚTEA Store">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#cbg)"/>
+  <rect width="800" height="800" fill="url(#cgrid)"/>
+  <g transform="translate(0, -70) scale(0.95)" opacity="0.85">
+    <rect x="215" y="360" width="370" height="245" rx="28" fill="rgba(255,255,255,0.04)" stroke="#B8B8B8" stroke-width="2.2"/><path d="M320 360 Q320 278 400 278 Q480 278 480 360" fill="none" stroke="#B99A58" stroke-width="2.5"/><line x1="215" y1="440" x2="585" y2="440" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+  </g>
+  <rect x="0" y="540" width="800" height="260" fill="rgba(5,5,5,0.82)"/>
+  <text x="52" y="618" fill="#B99A58" font-family="Oswald, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">COLECCIÓN 04</text>
+  <text x="52" y="676" fill="#FFFFFF" font-family="Satoshi, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="2">ACCESSORIES</text>
+  <text x="52" y="718" fill="#B8B8B8" font-family="Oswald, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="2">BOTTLE · SPORT BAG · SPORT TOWEL</text>
+</svg>

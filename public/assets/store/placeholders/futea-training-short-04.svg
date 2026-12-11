@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="FÚTEA TRAINING SHORT — VISTA 04 · EN USO (Placeholder conceptual)">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#141414"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#grid)"/>
+  <rect x="28" y="28" width="744" height="944" rx="18" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+  <path d="M56 76 L92 76 M56 76 L56 112" stroke="#B99A58" stroke-width="2" fill="none"/>
+  <path d="M744 924 L708 924 M744 924 L744 888" stroke="#B99A58" stroke-width="2" fill="none"/>
+
+  <!-- Header técnico -->
+  <text x="58" y="138" fill="#B99A58" font-family="Oswald, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">PERFORMANCE · FT-PRF-SHT</text>
+  <text x="742" y="138" text-anchor="end" fill="#777777" font-family="Oswald, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">SLOT 04 / 05</text>
+
+  <!-- Silueta arquitectónica del producto -->
+  <g transform="translate(0, 18)">
+    <path d="M275 290 L525 290 L555 610 L425 610 L400 470 L375 610 L245 610 Z" fill="rgba(255,255,255,0.035)" stroke="#B8B8B8" stroke-width="2.2" stroke-linejoin="round"/><line x1="275" y1="330" x2="525" y2="330" stroke="#B99A58" stroke-width="2"/>
+  </g>
+
+  <!-- Pie editorial claramente identificado como placeholder -->
+  <rect x="56" y="790" width="688" height="1" fill="rgba(255,255,255,0.12)"/>
+  <text x="56" y="838" fill="#FFFFFF" font-family="Satoshi, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="1">FÚTEA TRAINING SHORT</text>
+  <text x="56" y="874" fill="#B8B8B8" font-family="Oswald, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="2.2">VISTA 04 · EN USO · ATHLETE FIT STUDY</text>
+  <rect x="56" y="896" width="388" height="32" rx="16" fill="rgba(185,154,88,0.12)" stroke="rgba(185,154,88,0.45)" stroke-width="1"/>
+  <text x="74" y="917" fill="#B99A58" font-family="Satoshi, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">CONCEPTO PROVISIONAL · FOTO OFICIAL EN APROBACIÓN</text>
+</svg>

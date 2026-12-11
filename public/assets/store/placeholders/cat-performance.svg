@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Colección PERFORMANCE — FÚTEA Store">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#cbg)"/>
+  <rect width="800" height="800" fill="url(#cgrid)"/>
+  <g transform="translate(0, -70) scale(0.95)" opacity="0.85">
+    <path d="M270 280 L345 245 L400 268 L455 245 L530 280 L595 450 L540 470 L500 370 L500 660 L300 660 L300 370 L260 470 L205 450 Z" fill="rgba(255,255,255,0.035)" stroke="#B8B8B8" stroke-width="2.2" stroke-linejoin="round"/><path d="M350 250 Q400 292 450 250" fill="none" stroke="#B99A58" stroke-width="2"/><line x1="305" y1="430" x2="495" y2="430" stroke="rgba(255,255,255,0.14)" stroke-dasharray="5 5"/>
+  </g>
+  <rect x="0" y="540" width="800" height="260" fill="rgba(5,5,5,0.82)"/>
+  <text x="52" y="618" fill="#B99A58" font-family="Oswald, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">COLECCIÓN 01</text>
+  <text x="52" y="676" fill="#FFFFFF" font-family="Satoshi, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="2">PERFORMANCE</text>
+  <text x="52" y="718" fill="#B8B8B8" font-family="Oswald, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="2">COMPRESSION · TEE · SHORT · GRIP SOCKS</text>
+</svg>

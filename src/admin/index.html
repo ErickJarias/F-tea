@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -72,6 +72,15 @@
         <div class="admin-nav-item active" data-tab="resumen">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
           <span>Resumen</span>
+        </div>
+        <div class="admin-nav-item" data-tab="store">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>FÚTEA Store</span>
+        </div>
+        <div class="admin-nav-item" data-tab="orders">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Pedidos Store</span>
+          <span class="admin-nav-counter" id="store-orders-count">0</span>
         </div>
         <div class="admin-nav-item" data-tab="productos">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
@@ -298,6 +307,56 @@
         </div>
       </section>
 
+      <!-- SECCIÓN FÚTEA STORE (CATÁLOGO PREORDER & 5 SLOTS) -->
+      <section id="tab-store" class="admin-section" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
+          <p style="margin:0;font-size:0.88rem;color:var(--color-text-secondary);">Gestiona los 10 productos oficiales, precios, estados de preventa, variantes/tallas, 5 slots de fotografía y SEO de <code>/store</code>.</p>
+          <a href="/store" target="_blank" class="btn btn-outline-gold btn-sm">Ver FÚTEA Store ↗</a>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto / SKU</th>
+                <th>Colección</th>
+                <th>Precio</th>
+                <th>Estado Preorder</th>
+                <th>Variantes</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-store-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:2rem;">Cargando catálogo FÚTEA Store…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN PEDIDOS FÚTEA STORE -->
+      <section id="tab-orders" class="admin-section" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
+          <p style="margin:0;font-size:0.88rem;color:var(--color-text-secondary);">Reservas y pedidos registrados por clientes invitados. Actualiza aquí el estado real de pago y avance del lote.</p>
+          <button type="button" onclick="loadStoreOrders()" class="btn btn-outline btn-sm">↻ Actualizar</button>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Código / Fecha</th>
+                <th>Cliente / Ciudad</th>
+                <th>Artículos (SKUs)</th>
+                <th>Total</th>
+                <th>Estado &amp; Pago</th>
+                <th>Guardar</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:2rem;">Cargando pedidos de FÚTEA Store…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- SECCIÓN CONFIGURACIÓN -->
       <section id="tab-configuracion" class="admin-section" style="display:none;">
         <h3 style="margin-bottom:1.5rem;">Configuración General del Sitio</h3>
@@ -449,6 +508,140 @@
         </div>
         <button type="submit" id="yt-submit-btn" class="btn btn-gold" style="width:100%;">Conectar y Sincronizar Goles</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR FICHA FÚTEA STORE (PREVENTA, 5 FOTOS, VARIANTES Y SEO) -->
+  <div id="modal-store-product" class="admin-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeStoreProductModal();">
+    <div class="admin-modal" style="max-width:740px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <h3 id="modal-store-title" style="color:var(--color-text-main);margin:0;">Editar Producto FÚTEA Store</h3>
+        <button type="button" onclick="closeStoreProductModal()" aria-label="Cerrar modal" style="color:var(--color-text-main);border:none;background:transparent;cursor:pointer;">✕</button>
+      </div>
+      <form id="store-product-form" onsubmit="handleStoreProductSave(event)">
+        <input type="hidden" id="sp-id">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.85rem;">
+          <div class="form-group">
+            <label class="form-label">Nombre Comercial *</label>
+            <input type="text" id="sp-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Colección *</label>
+            <select id="sp-collection" class="form-select">
+              <option value="performance">Performance</option>
+              <option value="football">Football</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio (COP — vacío = por confirmar)</label>
+            <input type="number" id="sp-price" class="form-input" min="0" step="1000" placeholder="Ej: 120000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Estado Comercial Preorder *</label>
+            <select id="sp-status" class="form-select">
+              <option value="DRAFT">DRAFT (Oculto)</option>
+              <option value="COMING_SOON">COMING_SOON (Próximo lanzamiento)</option>
+              <option value="PREORDER_OPEN">PREORDER_OPEN (Preventa abierta)</option>
+              <option value="PREORDER_CLOSED">PREORDER_CLOSED (Preventa cerrada)</option>
+              <option value="IN_PRODUCTION">IN_PRODUCTION (En producción)</option>
+              <option value="QUALITY_CONTROL">QUALITY_CONTROL (Control de calidad)</option>
+              <option value="READY_TO_SHIP">READY_TO_SHIP (Listo para envío)</option>
+              <option value="SHIPPED">SHIPPED (Enviado)</option>
+              <option value="CANCELLED">CANCELLED (Cancelado)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Etiqueta Tarjeta</label>
+            <select id="sp-badge" class="form-select">
+              <option value="">Automática según estado</option>
+              <option value="NEW">NEW</option>
+              <option value="PREORDER">PREORDER</option>
+              <option value="AVAILABLE">AVAILABLE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Apertura Preventa (opcional)</label>
+            <input type="text" id="sp-open-at" class="form-input" placeholder="Ej: 15 Ene 2027">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cierre Preventa (opcional)</label>
+            <input type="text" id="sp-close-at" class="form-input" placeholder="Ej: 30 Ene 2027">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Entrega Estimada (opcional)</label>
+            <input type="text" id="sp-delivery" class="form-input" placeholder="Ej: Segunda semana de Febrero">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Descripción Corta</label>
+          <input type="text" id="sp-short-desc" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripción Completa</label>
+          <textarea id="sp-desc" class="form-textarea" style="min-height:80px;"></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
+          <div class="form-group">
+            <label class="form-label">Materiales Confirmados</label>
+            <input type="text" id="sp-materials" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cuidados</label>
+            <input type="text" id="sp-care" class="form-input">
+          </div>
+        </div>
+
+        <fieldset style="border:1px solid var(--border-subtle);border-radius:var(--radius-xs);padding:0.9rem;margin-bottom:1rem;">
+          <legend style="font-size:0.78rem;font-weight:700;color:var(--futea-gold);padding:0 0.4rem;">5 Slots Fotográficos (URLs WebP/AVIF)</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;">
+            <input type="text" id="sp-img-1" class="form-input" placeholder="01 Frontal">
+            <input type="text" id="sp-img-2" class="form-input" placeholder="02 Posterior">
+            <input type="text" id="sp-img-3" class="form-input" placeholder="03 Detalles">
+            <input type="text" id="sp-img-4" class="form-input" placeholder="04 En uso">
+            <input type="text" id="sp-img-5" class="form-input" placeholder="05 Editorial">
+            <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.82rem;cursor:pointer;">
+              <input type="checkbox" id="sp-img-placeholder"> Marcar como placeholder conceptual
+            </label>
+          </div>
+        </fieldset>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
+          <div class="form-group">
+            <label class="form-label">SEO Title</label>
+            <input type="text" id="sp-seo-title" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">SEO Meta Description</label>
+            <input type="text" id="sp-seo-desc" class="form-input">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1.25rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.84rem;cursor:pointer;">
+            <input type="checkbox" id="sp-featured"> Producto Destacado
+          </label>
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.84rem;cursor:pointer;">
+            <input type="checkbox" id="sp-newcol"> Nueva Colección
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;">Guardar Ficha FÚTEA Store</button>
+      </form>
+
+      <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border-subtle);">
+        <h4 style="margin:0 0 0.75rem;font-size:0.95rem;">Variantes (Color · Talla · SKU)</h4>
+        <div id="sp-variants-list" style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:0.85rem;"></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr 0.7fr 0.8fr auto;gap:0.45rem;align-items:center;">
+          <input type="text" id="sp-new-v-sku" class="form-input" placeholder="Nuevo SKU">
+          <input type="text" id="sp-new-v-color" class="form-input" placeholder="Color" value="FÚTEA Black">
+          <input type="color" id="sp-new-v-hex" value="#050505" style="height:38px;width:100%;border:none;background:transparent;">
+          <input type="text" id="sp-new-v-size" class="form-input" placeholder="Talla" value="M">
+          <button type="button" onclick="handleAddStoreVariant()" class="btn btn-outline-gold btn-sm">+ Variante</button>
+        </div>
+      </div>
     </div>
   </div>
 

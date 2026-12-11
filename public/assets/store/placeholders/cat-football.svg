@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Colección FOOTBALL — FÚTEA Store">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#cbg)"/>
+  <rect width="800" height="800" fill="url(#cgrid)"/>
+  <g transform="translate(0, -70) scale(0.95)" opacity="0.85">
+    <path d="M245 280 L338 242 L400 280 L462 242 L555 280 L610 392 L536 426 L508 358 L508 675 L292 675 L292 358 L264 426 L190 392 Z" fill="rgba(255,255,255,0.04)" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M338 242 L400 296 L462 242" fill="none" stroke="#B99A58" stroke-width="2.5"/><rect x="430" y="345" width="34" height="34" rx="4" fill="none" stroke="#B99A58" stroke-width="1.6"/>
+  </g>
+  <rect x="0" y="540" width="800" height="260" fill="rgba(5,5,5,0.82)"/>
+  <text x="52" y="618" fill="#B99A58" font-family="Oswald, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">COLECCIÓN 02</text>
+  <text x="52" y="676" fill="#FFFFFF" font-family="Satoshi, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="2">FOOTBALL</text>
+  <text x="52" y="718" fill="#B8B8B8" font-family="Oswald, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="2">OFFICIAL MATCH JERSEY</text>
+</svg>

@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'src/index.html'),
         contenido: resolve(__dirname, 'src/contenido/index.html'),
+        store: resolve(__dirname, 'src/store/index.html'),
         tienda: resolve(__dirname, 'src/tienda/index.html'),
         contacto: resolve(__dirname, 'src/contacto/index.html'),
         admin: resolve(__dirname, 'src/admin/index.html'),

@@ -49,6 +49,8 @@ export async function onRequest(context) {
   // Si es la página HTML de /admin o subrutas estáticas, permitir cargar la UI
   // ya que el cliente JS verifica /admin/auth/status y muestra el login si no está autenticado
   if (!url.pathname.includes('/admin/products') && 
+      !url.pathname.includes('/admin/store') && 
+      !url.pathname.includes('/admin/orders') && 
       !url.pathname.includes('/admin/posts') && 
       !url.pathname.includes('/admin/youtube') && 
       !url.pathname.includes('/admin/messages') && 

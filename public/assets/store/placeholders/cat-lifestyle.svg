@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Colección LIFESTYLE — FÚTEA Store">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070707"/>
+      <stop offset="100%" stop-color="#171717"/>
+    </linearGradient>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#cbg)"/>
+  <rect width="800" height="800" fill="url(#cgrid)"/>
+  <g transform="translate(0, -70) scale(0.95)" opacity="0.85">
+    <path d="M245 265 L340 232 L400 258 L460 232 L555 265 L610 475 L550 492 L505 360 L505 640 L295 640 L295 360 L250 492 L190 475 Z" fill="rgba(255,255,255,0.035)" stroke="#B8B8B8" stroke-width="2.2" stroke-linejoin="round"/><line x1="400" y1="258" x2="400" y2="640" stroke="#B99A58" stroke-width="2"/>
+  </g>
+  <rect x="0" y="540" width="800" height="260" fill="rgba(5,5,5,0.82)"/>
+  <text x="52" y="618" fill="#B99A58" font-family="Oswald, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">COLECCIÓN 03</text>
+  <text x="52" y="676" fill="#FFFFFF" font-family="Satoshi, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="2">LIFESTYLE</text>
+  <text x="52" y="718" fill="#B8B8B8" font-family="Oswald, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="2">TRACKSUIT · CAP · SPORT × EVERYDAY</text>
+</svg>

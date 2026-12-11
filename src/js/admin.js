@@ -116,7 +116,9 @@ window.switchTab = function(tabName) {
 
   const titles = {
     resumen: ['Resumen General', 'Métricas de actividad en el ecosistema.'],
-    productos: ['Inventario de Tienda', 'Productos oficiales y existencias.'],
+    store: ['FÚTEA Store — Catálogo Preorder', 'Gestiona colecciones, variantes, precios, 5 slots de foto, estados de preventa y SEO.'],
+    orders: ['FÚTEA Store — Pedidos y Preventas', 'Seguimiento de reservas registradas, confirmación de pagos y estados de producción/despacho.'],
+    productos: ['Inventario Heredado', 'Productos legados de la tabla anterior.'],
     contenido: ['Gestión de Contenido', 'Artículos, notas de prensa y videos.'],
     youtube: ['YouTube & Goles Automáticos', 'Conecta playlists de @futealab para alimentar /contenido/ sin esfuerzo.'],
     mensajes: ['Mensajes Comerciales', 'Consultas de organizadores y marcas.'],
@@ -132,6 +134,8 @@ window.switchTab = function(tabName) {
 
 // 5. Carga de Datos desde D1
 async function loadAllData() {
+  loadStoreCatalog();
+  loadStoreOrders();
   loadProducts();
   loadPosts();
   loadMessages();
@@ -633,4 +637,243 @@ window.deleteYoutubeSource = async function(id) {
     await fetch(`/admin/youtube/?id=${id}&purgeVideos=${purge ? '1' : '0'}`, { method: 'DELETE' });
     loadYoutubeSources();
   } catch (e) {}
+};
+
+// ==========================================================================
+// 11. GESTIÓN DE FÚTEA STORE (10 PRODUCTOS, VARIANTES, PREVENTAS Y PEDIDOS)
+// ==========================================================================
+let adminStoreProducts = [];
+
+async function loadStoreCatalog() {
+  const tbody = document.getElementById('admin-store-tbody');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/admin/store/');
+    const payload = await res.json();
+    if (!payload.success) return;
+    adminStoreProducts = payload.data?.products || [];
+    tbody.innerHTML = adminStoreProducts.map(p => `
+      <tr>
+        <td>
+          <div style="font-weight:700;color:var(--color-text-main);">${p.name}</div>
+          <div class="numeric-compact" style="font-size:0.74rem;color:var(--color-text-muted);">${p.sku_base} · /store/producto/${p.slug}</div>
+        </td>
+        <td style="text-transform:uppercase;font-size:0.76rem;">${p.collection}</td>
+        <td class="numeric-compact" style="font-weight:700;color:var(--futea-gold);">
+          ${p.price ? `$${Number(p.price).toLocaleString('es-CO')} COP` : 'Por confirmar'}
+        </td>
+        <td><span class="badge ${p.commercial_status === 'PREORDER_OPEN' ? 'badge-gold' : 'badge-subtle'}">${p.commercial_status}</span></td>
+        <td class="numeric-compact">${(p.variants || []).length}</td>
+        <td>
+          <button type="button" onclick="openStoreProductModal(${p.id})" class="btn btn-outline-gold btn-sm">Editar Ficha</button>
+        </td>
+      </tr>
+    `).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--color-error);">Error cargando FÚTEA Store.</td></tr>`;
+  }
+}
+
+window.openStoreProductModal = function(productId) {
+  const p = adminStoreProducts.find(x => x.id === productId);
+  if (!p) return;
+  document.getElementById('sp-id').value = p.id;
+  document.getElementById('modal-store-title').textContent = `Editar: ${p.name} (${p.sku_base})`;
+  document.getElementById('sp-name').value = p.name || '';
+  document.getElementById('sp-collection').value = p.collection || 'performance';
+  document.getElementById('sp-price').value = p.price ?? '';
+  document.getElementById('sp-status').value = p.commercial_status || 'COMING_SOON';
+  document.getElementById('sp-badge').value = p.badge_label || '';
+  document.getElementById('sp-open-at').value = p.preorder_open_at || '';
+  document.getElementById('sp-close-at').value = p.preorder_close_at || '';
+  document.getElementById('sp-delivery').value = p.estimated_delivery || '';
+  document.getElementById('sp-short-desc').value = p.short_description || '';
+  document.getElementById('sp-desc').value = p.description || '';
+  document.getElementById('sp-materials').value = p.materials || '';
+  document.getElementById('sp-care').value = p.care_instructions || '';
+  document.getElementById('sp-img-1').value = p.media_slots?.frontal || '';
+  document.getElementById('sp-img-2').value = p.media_slots?.posterior || '';
+  document.getElementById('sp-img-3').value = p.media_slots?.detalles || '';
+  document.getElementById('sp-img-4').value = p.media_slots?.en_uso || '';
+  document.getElementById('sp-img-5').value = p.media_slots?.editorial || '';
+  document.getElementById('sp-img-placeholder').checked = Boolean(p.media_slots?.is_placeholder);
+  document.getElementById('sp-seo-title').value = p.seo_title || '';
+  document.getElementById('sp-seo-desc').value = p.seo_description || '';
+  document.getElementById('sp-featured').checked = Boolean(p.is_featured);
+  document.getElementById('sp-newcol').checked = Boolean(p.is_new_collection);
+
+  const vBox = document.getElementById('sp-variants-list');
+  vBox.innerHTML = (p.variants || []).map(v => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.65rem;border:1px solid var(--border-subtle);border-radius:var(--radius-xs);font-size:0.82rem;">
+      <span>
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v.color_hex};border:1px solid #666;margin-right:0.35rem;"></span>
+        <strong>${v.color_name}</strong> · Talla <strong>${v.size}</strong> · <code class="numeric-compact">${v.sku}</code>
+      </span>
+      <button type="button" onclick="toggleStoreVariant(${v.id}, '${v.sku}', '${v.color_name}', '${v.color_hex}', '${v.size}', ${v.is_available ? 'false' : 'true'})" class="btn btn-outline btn-sm">
+        ${v.is_available ? 'Activa ✓' : 'Agotada ✕'}
+      </button>
+    </div>
+  `).join('');
+
+  document.getElementById('modal-store-product').style.display = 'flex';
+};
+
+window.closeStoreProductModal = function() {
+  document.getElementById('modal-store-product').style.display = 'none';
+};
+
+window.handleStoreProductSave = async function(e) {
+  e.preventDefault();
+  const payload = {
+    id: Number(document.getElementById('sp-id').value),
+    name: document.getElementById('sp-name').value,
+    collection: document.getElementById('sp-collection').value,
+    price: document.getElementById('sp-price').value,
+    commercial_status: document.getElementById('sp-status').value,
+    badge_label: document.getElementById('sp-badge').value,
+    preorder_open_at: document.getElementById('sp-open-at').value,
+    preorder_close_at: document.getElementById('sp-close-at').value,
+    estimated_delivery: document.getElementById('sp-delivery').value,
+    short_description: document.getElementById('sp-short-desc').value,
+    description: document.getElementById('sp-desc').value,
+    materials: document.getElementById('sp-materials').value,
+    care_instructions: document.getElementById('sp-care').value,
+    media_slots: {
+      frontal: document.getElementById('sp-img-1').value.trim(),
+      posterior: document.getElementById('sp-img-2').value.trim(),
+      detalles: document.getElementById('sp-img-3').value.trim(),
+      en_uso: document.getElementById('sp-img-4').value.trim(),
+      editorial: document.getElementById('sp-img-5').value.trim(),
+      is_placeholder: document.getElementById('sp-img-placeholder').checked
+    },
+    seo_title: document.getElementById('sp-seo-title').value,
+    seo_description: document.getElementById('sp-seo-desc').value,
+    is_featured: document.getElementById('sp-featured').checked,
+    is_new_collection: document.getElementById('sp-newcol').checked
+  };
+
+  const res = await fetch('/admin/store/', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (data.success) {
+    closeStoreProductModal();
+    await loadStoreCatalog();
+    alert('Producto actualizado en FÚTEA Store.');
+  } else {
+    alert(data.error || 'Error guardando producto.');
+  }
+};
+
+window.toggleStoreVariant = async function(variantId, sku, colorName, colorHex, size, nextAvailable) {
+  await fetch('/admin/store/', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'update_variant',
+      variant_id: variantId,
+      sku,
+      color_name: colorName,
+      color_hex: colorHex,
+      size,
+      is_available: nextAvailable
+    })
+  });
+  const currentProdId = Number(document.getElementById('sp-id').value);
+  await loadStoreCatalog();
+  openStoreProductModal(currentProdId);
+};
+
+window.handleAddStoreVariant = async function() {
+  const productId = Number(document.getElementById('sp-id').value);
+  const sku = document.getElementById('sp-new-v-sku').value.trim().toUpperCase();
+  if (!sku) return alert('Ingresa un SKU único para la variante.');
+  const res = await fetch('/admin/store/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'create_variant',
+      product_id: productId,
+      sku,
+      color_name: document.getElementById('sp-new-v-color').value.trim(),
+      color_hex: document.getElementById('sp-new-v-hex').value,
+      size: document.getElementById('sp-new-v-size').value.trim()
+    })
+  });
+  const data = await res.json();
+  if (data.success) {
+    document.getElementById('sp-new-v-sku').value = '';
+    await loadStoreCatalog();
+    openStoreProductModal(productId);
+  } else {
+    alert(data.error || 'Error agregando variante.');
+  }
+};
+
+window.loadStoreOrders = async function() {
+  const tbody = document.getElementById('admin-orders-tbody');
+  const badge = document.getElementById('store-orders-count');
+  if (!tbody) return;
+  try {
+    const res = await fetch('/admin/orders/');
+    const payload = await res.json();
+    if (!payload.success) return;
+    const orders = payload.data?.orders || [];
+    if (badge) badge.textContent = orders.length;
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--color-text-muted);padding:2rem;">Aún no hay pedidos registrados en FÚTEA Store.</td></tr>';
+      return;
+    }
+    const statusOpts = ['PREORDER_OPEN','PREORDER_CLOSED','IN_PRODUCTION','QUALITY_CONTROL','READY_TO_SHIP','SHIPPED','CANCELLED'];
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td>
+          <strong class="numeric-compact" style="color:var(--futea-gold);">${o.order_code}</strong>
+          <div style="font-size:0.72rem;color:var(--color-text-muted);">${o.created_at}</div>
+        </td>
+        <td>
+          <div style="font-weight:700;">${o.customer_name}</div>
+          <div style="font-size:0.76rem;color:var(--color-text-muted);">${o.customer_city} · ${o.customer_phone}</div>
+        </td>
+        <td style="font-size:0.78rem;">
+          ${(o.items || []).map(it => `<div>${it.quantity}× ${it.name} (${it.color_name}/${it.size})</div>`).join('')}
+        </td>
+        <td class="numeric-compact" style="font-weight:700;">$${Number(o.total).toLocaleString('es-CO')}</td>
+        <td>
+          <select id="ord-st-${o.id}" class="form-select" style="font-size:0.76rem;margin-bottom:0.35rem;">
+            ${statusOpts.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <select id="ord-pay-${o.id}" class="form-select" style="font-size:0.76rem;">
+            <option value="PENDING_CONFIRMATION" ${o.payment_status === 'PENDING_CONFIRMATION' ? 'selected' : ''}>PENDING_CONFIRMATION</option>
+            <option value="CONFIRMED" ${o.payment_status === 'CONFIRMED' ? 'selected' : ''}>CONFIRMED</option>
+            <option value="REFUNDED" ${o.payment_status === 'REFUNDED' ? 'selected' : ''}>REFUNDED</option>
+          </select>
+        </td>
+        <td>
+          <button type="button" onclick="saveStoreOrder(${o.id})" class="btn btn-gold btn-sm">Guardar</button>
+        </td>
+      </tr>
+    `).join('');
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--color-error);">Error cargando pedidos.</td></tr>';
+  }
+};
+
+window.saveStoreOrder = async function(id) {
+  const status = document.getElementById(`ord-st-${id}`)?.value;
+  const payment_status = document.getElementById(`ord-pay-${id}`)?.value;
+  const res = await fetch('/admin/orders/', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, status, payment_status, admin_notes: '' })
+  });
+  const data = await res.json();
+  if (data.success) {
+    alert('Estado de pedido actualizado.');
+    loadStoreOrders();
+  } else {
+    alert(data.error || 'Error actualizando pedido.');
+  }
 };
